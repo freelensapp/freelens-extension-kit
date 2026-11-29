@@ -118,6 +118,11 @@ its approval settles.
   is qualified with the word of its domain.
 - Icons are original, monochrome SVG with no fill of their own, so that the
   host colors them. They are never copied and never images.
+- The host fills every shape of an icon with the color of the text, and a
+  `fill="none"` attribute does not win over that rule, so an outline shows
+  as a filled shape. A shape drawn as an outline says `style="fill:none"`
+  instead. The icon is looked at in the sidebar of the application, in a
+  dark and in a light theme, since the same file looks right in a browser.
 
 ## Theme
 
