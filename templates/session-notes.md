@@ -34,6 +34,16 @@ one coding agent.
 
 - `<date>`, `<role>`: the decision, in the words of who took it.
 
+## For the kit
+
+What the kit got wrong, left unsaid, or made slower or costlier than it needed
+to be, as it is found ("Improving the kit", in `docs/maintenance.md` of the
+kit).
+
+- `<date>`: the file and the line of the kit; what it says, what was done
+  instead, and what that measured. Brought to the kit: `<the pull request or
+  the issue>`, or not yet.
+
 ## Log
 
 - `<date>`: what the session did, in a few lines.

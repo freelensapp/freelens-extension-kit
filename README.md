@@ -38,6 +38,9 @@ only when an extension is proposed for [adoption](docs/adoption.md).
 - **A trace.** Brief, reconnaissance, roadmap, specs, tests, pull requests
   one by one: whoever comes later can read why each thing was built the way
   it was.
+- **Better with every extension.** Whoever uses the kit gives back what the
+  work taught it: a defect, or a change that made the work faster or cheaper
+  with the same quality, measured on the extension.
 
 ## How to use it
 
@@ -78,6 +81,10 @@ only when an extension is proposed for [adoption](docs/adoption.md).
 7. **Release** with the workflows of the template
    ([docs/release.md](docs/release.md)), and keep the extension current
    ([docs/maintenance.md](docs/maintenance.md)).
+8. **Give back to the kit** at every milestone review what the work taught
+   it: a pull request or an issue, from a private extension too, with the
+   rule and its measure and nothing of the extension
+   ([docs/maintenance.md](docs/maintenance.md#improving-the-kit)).
 
 Without a coding agent the steps are the same, done by hand.
 
@@ -146,8 +153,9 @@ The kit targets Freelens 2. It was last checked against Freelens 2.1.0 and
 against the template at commit `5c75d60`.
 
 An extension names the version of the kit it follows in its `AGENTS.md`, and
-moves to a newer one with a pull request. When the kit is wrong or silent,
-the kit is fixed first.
+moves to a newer one with a pull request. What the work finds wrong in the
+kit, or does better than the kit says, goes back to it
+([docs/maintenance.md](docs/maintenance.md#improving-the-kit)).
 
 ## License
 

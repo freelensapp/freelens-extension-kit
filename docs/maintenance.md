@@ -71,19 +71,41 @@ The method sections of `AGENTS.md` name the version of the kit the extension
 follows. At the start of a milestone, look for a newer one, read its release
 notes, apply what changed, and move the version in the same pull request.
 
-When the kit is wrong or silent, nothing is worked around in the extension
-without a word:
+## Improving the kit
 
-1. The contributor tells the maintainer what is wrong or missing, with the
-   file and the line, and what it would do instead.
-2. The change goes to the kit: a pull request from who can open one, an issue
-   from who cannot.
-3. The work goes on with the answer the maintainer gives. Until a version of
+The kit learns from every extension built with it: in the organization, in a
+fork, or in a private repository of someone who cloned it. Whoever uses it
+gives back what the work taught it, as part of the work and not after it. Two
+things go back:
+
+- **A defect.** The kit is wrong or silent. Nothing is worked around in the
+  extension without a word: the contributor tells the maintainer what is
+  wrong or missing, with the file and the line, and what it would do instead.
+- **An improvement.** A step of the method made the work slower, costlier or
+  weaker than it needed to be, and a change did better on the extension with
+  the quality held: the same checks seen failing on a planted defect, the
+  same reviews, the same tests in a real Freelens. It says what it measured,
+  before and after: the time of a step, the sessions or the tokens it took,
+  the length of a spec, the rounds of review or the runs of CI.
+
+How:
+
+1. Each one is written in the session notes when it is found, in the section
+   "For the kit" of the [template](../templates/session-notes.md), with the
+   file and the line of the kit.
+2. At every milestone review, and before a release of the extension, the
+   contributor brings that section to the maintainer, who decides what goes
+   back.
+3. It goes to the kit as a pull request from who can open one, an issue from
+   who cannot, one change each. It carries the rule and its measure, never the
+   extension: no code, names, data or environment of it, so that a private
+   extension can give back too.
+4. The work goes on with the answer the maintainer gives. Until a version of
    the kit carries it, that answer is written in the session notes, or in the
    spec it affects, as an assumption.
 
-So the work never waits for a release of the kit, and the kit learns from
-every extension built with it.
+So the work never waits for a release of the kit, and every extension built
+with it leaves the kit better for the next one.
 
 ## Dependencies
 

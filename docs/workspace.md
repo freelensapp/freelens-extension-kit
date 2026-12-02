@@ -43,7 +43,7 @@ Three rules hold for the checkouts that are not the new extension:
   in the template to
   [freelensapp/freelens-example-extension](https://github.com/freelensapp/freelens-example-extension/issues),
   one in the method to this kit
-  ([Maintenance](maintenance.md#the-version-of-the-kit)).
+  ([Maintenance](maintenance.md#improving-the-kit)).
 - Each one is at a known commit. Check it before relying on what the checkout
   says: a checkout left behind states things that are no longer true.
 - `notes/` is outside every repository, so that nothing in it can be

@@ -179,6 +179,9 @@ extension in a real Freelens before the next milestone starts:
    role and verdict, is recorded in the specs involved.
 7. Blocking findings are fixed before the next milestone begins, through the
    normal loop.
+8. What the milestone taught the method, the section "For the kit" of the
+   session notes, goes back to the kit as far as the maintainer decides
+   ([Maintenance](maintenance.md#improving-the-kit)).
 
 The review is per milestone, not once at the end and not after every task:
 the feedback on one milestone has to arrive before its patterns are repeated
