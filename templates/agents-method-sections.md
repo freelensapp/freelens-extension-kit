@@ -95,6 +95,10 @@ Rules that hold on top of the process:
   to the maintainer.
 - Escalate a blocker of scope, safety, compatibility or platform instead of
   claiming a completion that was not verified.
+- What the kit gets wrong, leaves unsaid or makes slower than it needs to be
+  is written in the session notes, "For the kit", and goes back to the kit at
+  the milestone review (`docs/maintenance.md` of the kit, "Improving the
+  kit").
 
 ## Safety rules (binding)
 

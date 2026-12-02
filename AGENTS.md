@@ -54,7 +54,8 @@ defect to report.
    ([docs/process.md](docs/process.md)), under the rules of
    [docs/design.md](docs/design.md) and [docs/safety.md](docs/safety.md).
 8. **Milestone review.** The pre-review pass, then the maintainer in a real
-   Freelens ([docs/review.md](docs/review.md)).
+   Freelens ([docs/review.md](docs/review.md)), and what the milestone
+   taught the kit ([docs/process.md](docs/process.md#milestone-review)).
 9. **Release.** With the workflows of the template
    ([docs/release.md](docs/release.md)).
 10. **Maintenance.** The project, Freelens, the template and this kit move:
@@ -120,9 +121,11 @@ wants them:
 - **The model for the task.** Whoever starts a session chooses its model for
   the task at hand, and no check is loosened to fit a model
   ([docs/tools.md](docs/tools.md#choosing-a-model)).
-- **Fix the kit first.** When the kit is wrong or silent, say so, and the
-  kit is changed. Nothing is worked around in the extension without a word
-  ([docs/maintenance.md](docs/maintenance.md#the-version-of-the-kit)).
+- **Fix and improve the kit.** When the kit is wrong or silent, say so, and
+  the kit is changed. Nothing is worked around in the extension without a
+  word. What the work shows could be faster, cheaper or better with the same
+  quality goes back to the kit too, with its measure
+  ([docs/maintenance.md](docs/maintenance.md#improving-the-kit)).
 
 ## Working on the kit itself
 

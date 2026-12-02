@@ -35,9 +35,10 @@ the step their work is at.
 
 ## When the kit does not answer
 
-When the kit is wrong or silent, say so: "The version of the kit", in
-`docs/maintenance.md` of the kit, says what happens next. Nothing is worked
-around in the extension without a word. A gap in the
+When the kit is wrong or silent, say so: "Improving the kit", in
+`docs/maintenance.md` of the kit, says what happens next, and what goes back
+to the kit when the work does better than it says. Nothing is worked around
+in the extension without a word. A gap in the
 Freelens documents, in the SDK or in the skills is reported to
 [freelensapp/freelens](https://github.com/freelensapp/freelens/issues), and
 one in the template to
