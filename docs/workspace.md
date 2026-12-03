@@ -125,11 +125,26 @@ knowing nothing of the last. What carries the work across is a file:
 - at its top, where the work stands and what comes next, so that a session
   resumes from the first lines;
 - below, the decisions, each with its date and the words of who took it;
+- at the end, the log: a line for each session when it ends, with what it did
+  and what it cost, its tokens as its tool reports them and its minutes, so
+  that the cost of a day is a sum and not a guess
+  ([Dividing the work](dividing-the-work.md#rules));
 - read at the start of every session, and updated when a decision is taken
   and when the session ends;
 - when the work resumes after a pause, read together with the rules that the
   maintainer gave meanwhile for every extension, each brought to this one and
   recorded, and the one that changes an approved spec asked first.
+
+When sessions were lost, as when a machine loses its network, the notes may be
+behind the work. A resumption checks first:
+
+- which sessions are still alive;
+- what each lost session left, in its worktree and in its progress log, which
+  a long session keeps outside the repository: a line with the time at each
+  step;
+- the reminders and the waiters, which went with the session that held them
+  and are made again;
+- CI, run by run.
 
 Once the repository has its roadmap and its specs, they are the source of
 truth for scope and progress. The notes keep the state of the session and
