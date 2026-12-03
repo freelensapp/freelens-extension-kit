@@ -32,6 +32,16 @@ The pass takes the list of the views from the registrations of the extension,
 not from a list of its own, so that a new view is covered without anyone
 remembering to add it.
 
+A check ties the registrations to the entries of the pass: the way to reach
+each view, and what to expect in it. A view that is registered and has no
+entry fails it. A view that lands before the pass can cover it is listed as
+pending instead, with the pull request that brings its entries, so that the
+check stays strict whatever lands first: it fails on a registered view that is
+neither covered nor pending, and on a pending view that is not registered. The
+list has an end. The pass on the demo cluster fails while anything is pending,
+so the pull requests land in the order that empties it: of a view and the part
+of the pass that covers it, the one that lands second adds the entries.
+
 Rules it has checked on the extensions built so far:
 
 - an object reference is a link, or plain text when its target does not

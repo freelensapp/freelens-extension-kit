@@ -46,4 +46,5 @@ kit).
 
 ## Log
 
-- `<date>`: what the session did, in a few lines.
+- `<date>`: what the session did, in a few lines, and what it cost: its tokens
+  and its minutes.

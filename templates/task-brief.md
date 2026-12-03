@@ -36,6 +36,8 @@ Limits:
 - Change no file other than <files>.
 - Do not commit, push or open anything.
 - Read only <folders>. Run git with `--no-optional-locks`.
+- Keep a progress log in <a file outside the repository>: a line with the
+  time at the start, after each step and when something fails.
 
 When done, check that <the checks to run>. Reply with <what to report>. Cite
 file and line for every finding, and list separately what you could not

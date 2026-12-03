@@ -112,6 +112,20 @@ and touch nothing else: the rules are in [Safety](safety.md).
   not only the first. A planted run is written down as seen failing only once
   it has run and failed where it should; until then the notes say that it is
   still to be seen.
+- **A mutation counts only over a baseline that passes.** The case is run
+  unmutated first, and a mutation is counted as killed only when that run
+  passes: a case that fails by itself "kills" every mutation, and proves
+  nothing about any of them.
+- **A planted job is judged by its checker.** A job that runs a session with
+  a defect planted is green only when the session failed where it had to and
+  nowhere else, and a checker that reads the result of the session says so.
+  The verdict of the job is the exit status of that checker. A step that
+  pipes the checker through `tee` takes the status of `tee`, and the job
+  stays green whatever the checker says, unless the step sets `pipefail`:
+  with `set -o pipefail`, or with `shell: bash`, which runs with it. The
+  checker reads the text of a failure with its color codes removed, as they
+  can sit inside the words it looks for. Before its green runs are believed,
+  the job is seen red once, in a run where its checker says no.
 - **A session of two extensions together is written from a probe.** Before a
   session runs a view next to another extension, both run together in the
   application: what the other one shows on its pages, and what the host does
@@ -132,6 +146,14 @@ and touch nothing else: the rules are in [Safety](safety.md).
   the host has applied the input that changed the list. The search of the host
   filters after a short delay, and until it has, a row can move under the
   pointer.
+- **A reader reads after the view has drawn.** A reader of the page that
+  counts what it read, and fails when it read nothing, waits for the view to
+  draw what it counts, and not only for the parts that the session already
+  waits for: a list can draw its rows after its page, and a reader that came
+  first read none of them on one run and all of them on the next. A reader
+  whose rule applies only where the view draws something may meet an empty
+  first read: it reads again until it finds something, within a bound, before
+  it takes the read as empty.
 - **The same pattern lives in sibling paths.** When a defect is fixed, search
   the code for the same pattern before closing the fix.
 - **What was tested is what is in the commit.** Check the commit, not the

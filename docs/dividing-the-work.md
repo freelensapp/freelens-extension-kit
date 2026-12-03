@@ -16,7 +16,7 @@ does not look for machines or accounts on its own.
 - **Machines.** For each one: the operating system, how it is reached, when
   it is on, and what it is good at: cores, memory, a GPU.
 - **Coding agents.** Which ones, on which machine, and the limits of each
-  plan: requests, hours, a monthly amount.
+  plan: requests, hours, the use allowed for a week, a monthly amount.
 - **Models.** Which models each agent can use, and whether a model runs on a
   machine of the maintainer.
 - **Limits.** What may leave the main machine, what each agent may do without
@@ -40,11 +40,32 @@ What does not depend on anything else can go on at the same time: a suite on
 one machine, a closed task on another, the reading for the next spec in the
 main session. The work with the maintainer stays one thing at a time.
 
+## The limit of use
+
+With a plan that limits use per week, the limit is the resource that runs out
+first. So the number of sessions that run at once, and the model of each
+([Tools](tools.md#choosing-a-model)), are chosen for the work done per unit of
+the limit, and not for time alone:
+
+- A session that would save only an hour or two is not started.
+- The agent proposes to the maintainer one division, the best by that
+  measure, and says why. It never offers a list to choose from.
+
+Measured on one extension: on one day, six sessions at once used up a weekly
+limit in about ninety minutes; on another, the sessions on the most capable
+model cost between about 225 and 831 thousand tokens each.
+
 ## Rules
 
 - **One writer for each checkout.** Every machine and every agent works in a
   clone or a worktree of its own, on a branch of its own. What it did comes
   back as a branch, never as files copied over.
+- **A worktree shares the configuration of its repository.** What a tool sets
+  there in one session reaches every other session: `trunk check` sets
+  `core.hooksPath` to its own hooks, for every worktree. A session commits
+  with `git -c core.hooksPath=/dev/null`, as its brief says, so that a run of
+  the tool elsewhere does not change how it commits, and the push, made by the
+  main session, goes through the hooks.
 - **The same tools everywhere.** A second machine is set up like the first
   ([Workspace](workspace.md#what-the-machine-needs)), with the same pinned
   versions. A result from other versions is not a result.
@@ -61,14 +82,16 @@ main session. The work with the maintainer stays one thing at a time.
   unpublished texts never go to a machine, an agent or a service the
   maintainer has not named for them
   ([Safety](safety.md#data-of-real-environments)).
-- **Spending has a ceiling.** For an agent paid by use: a ceiling, a log of
-  what each task cost, a word to the maintainer at half of it, and a stop
-  before it.
+- **Spending has a ceiling.** For an agent paid by use: a ceiling, a log in
+  the session notes of what each task cost, a word to the maintainer at half
+  of it, and a stop before it.
 - **Nothing is left running.** Clusters and containers are removed at the
   end, on every machine.
-- **Say what did what.** A job ends with two or three lines on what each
-  machine, agent and model was used for. What was learned about dividing the
-  work goes in the session notes.
+- **Say what did what, and what it cost.** A job, and each day of work, ends
+  with two or three lines to the maintainer on what each machine, agent and
+  model was used for, and on what it cost: the tokens and the minutes of the
+  sessions, added up from the [session notes](workspace.md#session-notes).
+  What was learned about dividing the work goes in the session notes.
 
 ## What a small local model is for
 
