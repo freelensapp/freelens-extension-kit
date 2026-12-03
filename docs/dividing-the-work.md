@@ -53,7 +53,7 @@ the limit, and not for time alone:
 
 Measured on one extension: on one day, six sessions at once used up a weekly
 limit in about ninety minutes; on another, the sessions on the most capable
-model cost between about 225 and 662 thousand tokens each.
+model cost between about 225 and 831 thousand tokens each.
 
 ## Rules
 
