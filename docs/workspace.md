@@ -123,14 +123,17 @@ knowing nothing of the last. What carries the work across is a file:
 - one for each extension, in `notes/`, started from the
   [template](../templates/session-notes.md);
 - at its top, where the work stands and what comes next, so that a session
-  resumes from the first lines;
+  resumes from the first lines. This part is written anew at every save, not
+  added to: what it said before goes to an archive beside the notes, such as
+  `notes/logs/`. On one extension where it was only added to, it grew to 409 KB
+  in five weeks, with the present state in the middle;
 - below, the decisions, each with its date and the words of who took it;
 - at the end, the log: a line for each session when it ends, with what it did
   and what it cost, its tokens as its tool reports them and its minutes, so
   that the cost of a day is a sum and not a guess
   ([Dividing the work](dividing-the-work.md#rules));
-- read at the start of every session, and updated when a decision is taken
-  and when the session ends;
+- its top read at the start of every session, and the file updated when a
+  decision is taken and when the session ends;
 - when the work resumes after a pause, read together with the rules that the
   maintainer gave meanwhile for every extension, each brought to this one and
   recorded, and the one that changes an approved spec asked first.
@@ -145,6 +148,9 @@ behind the work. A resumption checks first:
 - the reminders and the waiters, which went with the session that held them
   and are made again;
 - CI, run by run.
+
+The temporary folder of a session goes with it too. What the next one needs,
+such as a script that works or the log of a run, is saved in `notes/` at once.
 
 Once the repository has its roadmap and its specs, they are the source of
 truth for scope and progress. The notes keep the state of the session and

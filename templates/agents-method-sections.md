@@ -65,7 +65,8 @@ has the detail.
 This repository follows the Freelens extension kit, version `<version>`:
 `https://github.com/freelensapp/freelens-extension-kit/tree/<version>`. It is
 developed spec first. Before implementing anything, read these, as far as
-they exist yet:
+they exist yet, the long ones by their headings first and then by the sections
+that the task touches:
 
 - `docs/process.md` of the kit: spec before code, documents updated in the
   same pull request, closure after the merge, manual testing escalation,
@@ -77,7 +78,7 @@ they exist yet:
 - `docs/development/DESIGN.md`: the design decisions of this extension. No UI
   work without reading it.
 - `docs/development/TESTING.md`: the test layers, the commands of the test
-  environment and the fixtures.
+  environment, the fixtures and the CI.
 - `docs/specs/`: one spec per feature. SPEC-0001 is the reconnaissance every
   other spec builds on.
 

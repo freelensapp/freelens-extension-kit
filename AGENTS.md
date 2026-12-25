@@ -61,8 +61,8 @@ defect to report.
 10. **Maintenance.** The project, Freelens, the template and this kit move:
     the extension follows ([docs/maintenance.md](docs/maintenance.md)).
 
-To find the step the work is at, read the session notes of the workspace,
-then the roadmap of the extension and the status of its specs:
+To find the step the work is at, read the top of the session notes of the
+workspace, then the roadmap of the extension and the status of its specs:
 
 | What is there                                         | The work is at                       |
 | ----------------------------------------------------- | ------------------------------------ |

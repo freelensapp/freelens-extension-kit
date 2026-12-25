@@ -36,14 +36,19 @@ A decision that the contributor takes while implementing is recorded as
 | `docs/specs/`                      | One spec per feature ([Specs and roadmap](specs.md))                                                                  | SPEC-0001                        |
 | `docs/development/ROADMAP.md`      | Scope and progress. The single source of truth for both                                                               | The approval of SPEC-0001        |
 | `docs/development/ARCHITECTURE.md` | How the extension reaches the cluster, what runs in which process, and the decisions the specs share, as they are now | The approval of SPEC-0001        |
-| `docs/development/TESTING.md`      | The layers, the commands and the fixtures of this extension, on top of [Testing](testing.md)                          | The spec of the test environment |
+| `docs/development/TESTING.md`      | The layers, the commands, the fixtures and the CI of this extension, on top of [Testing](testing.md)                  | The spec of the test environment |
 | `docs/development/DESIGN.md`       | The design decisions of this extension, on top of [Design](design.md)                                                 | The first spec of a view         |
 | `docs/development/TRY-IT.md`       | The walkthrough of the views on the demo cluster, which is the path of the milestone review                           | The demo cluster                 |
 
 A spec records a decision when it is taken. These documents say how things
 are now: when a later spec changes a decision, its pull request updates the
 document. None of them has a template, because each one is about its own
-extension.
+extension. What the extension has to say of its own build, tests and CI goes
+into them, and not into the sections that `AGENTS.md` takes from the template
+([Tools](tools.md#the-size-of-agentsmd)).
+
+The specs and these documents grow long. A session reads their headings
+first, then the sections that its task touches.
 
 The process itself is not copied into the extension: its `AGENTS.md` points
 here, at a pinned version of the kit. A copy drifts.
