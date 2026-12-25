@@ -166,9 +166,8 @@ which no handler of a signal runs until the child ends.
   application again after a load that was refused first asks what refused it
   until it has answered for some seconds in a row, within a bound, and logs
   the wait. When that load is refused too, it waits and loads once more. After
-  a pause of two seconds the second load failed five times out of five, at
-  the first answers three out of four, after ten seconds of answers one out
-  of four.
+  a pause of two seconds the second load failed 20 times out of 20, at the
+  first answers 3 out of 4, after ten seconds of answers 3 out of 114.
 - **The same pattern lives in sibling paths.** When a defect is fixed, search
   the code for the same pattern before closing the fix.
 - **What was tested is what is in the commit.** Check the commit, not the
