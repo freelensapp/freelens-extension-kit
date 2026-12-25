@@ -127,10 +127,11 @@ or re-scopes a feature.
 
 - It states the goal of the first stable version, `1.0.0`, and the releases
   that lead to it, the first one being the first release of the brief.
-- It lists the features by milestone, each with its spec and its status, one
-  of these words alone: `Planned`, `Draft`, `Approved`, `In PR`, `Done`. A
-  status of another length pads the whole table anew, and two open pull
-  requests that change it conflict: the second one merges `main` first.
+- It lists the features by milestone, each with its spec and its status:
+  `Planned`, `Draft`, `Approved`, `In PR`, `Done`, and nothing else in the
+  cell. A note there, such as which of three pull requests is open, widens
+  the column and so rewrites every row. Two open pull requests that do so
+  conflict: the second one merges `main` first.
 - Every milestone keeps the whole agreed scope. Nothing moves out of it
   without a decision recorded in the roadmap.
 - It says what is out of scope, and where the user does that instead.

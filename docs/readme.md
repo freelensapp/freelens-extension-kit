@@ -53,9 +53,10 @@ replaced. The rest is written for the extension, in this order:
 - Two to four go in the Overview: the views that say most about the
   extension. More go under "Features", where a picture explains something.
 - The alternative text says what the picture shows, and the theme.
-- A view that changes gets its screenshot again in the same pull request. The
-  [pre-review pass](review.md#the-pre-review-pass) already takes one for each
-  view, so they come from a script.
+- A view that changes gets its screenshot again in the same pull request, so
+  a script takes them. They are not those of the
+  [pre-review pass](review.md#the-pre-review-pass), which can run in Freelens
+  dev.
 
 ## Video
 

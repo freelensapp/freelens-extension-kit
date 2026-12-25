@@ -41,17 +41,19 @@ Notes:
 
 ## The size of AGENTS.md
 
-An agent loads `AGENTS.md` at the start of every session, whatever the task
-needs of it. So its size is a cost of every session, and the documentation of
-Claude Code adds that a long file is followed less. Codex reads it within a
-budget, `project_doc_max_bytes`, of 32768 bytes by default, and truncates what
-goes beyond it. The `AGENTS.md` of the template is larger than that. Three
-things follow:
+An agent started in the folder of the extension loads its `AGENTS.md`
+whatever the task needs of it. So the size of the file is a cost of every
+session, and the documentation of Claude Code adds that a long file is
+followed less. Two agents also cut it. Codex reads it within a budget,
+`project_doc_max_bytes`, of 32768 bytes by default, and truncates what goes
+beyond it. Claude Code started above that folder, as in the workspace, gets
+only the start of it: 40,000 characters, with a context window of 200K. The
+`AGENTS.md` of the template is larger than both. Three things follow:
 
 - the [method sections](../templates/agents-method-sections.md) of an
-  extension go right after "Project Overview", inside the budget;
-- what the extension has to say of its own build, tests and CI goes into
-  [its documents](process.md#where-the-method-lives-in-an-extension). On one
+  extension go right after "Project Overview", before either cut;
+- what the extension has to say of its own tests and CI goes into its
+  [`TESTING.md`](process.md#where-the-method-lives-in-an-extension). On one
   extension that wrote it into the sections of the template, the file grew to
   more than twice the template's;
 - who works with Codex raises `project_doc_max_bytes` in its configuration,

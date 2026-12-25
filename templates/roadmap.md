@@ -19,7 +19,7 @@ The extension is built for Freelens `<release>`. It follows `<project>`
 Derived from the reconnaissance: the kinds of the project at the reviewed
 release, its own tools, and what its users do with them.
 
-Status values, one of them alone in each row: `Planned`, `Draft` (the spec is
+Status values, with nothing else in the cell: `Planned`, `Draft` (the spec is
 written, not approved), `Approved`, `In PR`, `Done`.
 
 ### M1 - Name of the milestone (read-only)

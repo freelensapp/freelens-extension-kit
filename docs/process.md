@@ -43,12 +43,7 @@ A decision that the contributor takes while implementing is recorded as
 A spec records a decision when it is taken. These documents say how things
 are now: when a later spec changes a decision, its pull request updates the
 document. None of them has a template, because each one is about its own
-extension. What the extension has to say of its own build, tests and CI goes
-into them, and not into the sections that `AGENTS.md` takes from the template
-([Tools](tools.md#the-size-of-agentsmd)).
-
-The specs and these documents grow long. A session reads their headings
-first, then the sections that its task touches.
+extension.
 
 The process itself is not copied into the extension: its `AGENTS.md` points
 here, at a pinned version of the kit. A copy drifts.
@@ -98,8 +93,9 @@ agent:
 - approves the specs of the milestone, and records in each one that it was
   approved under the maintainer's delegation for that milestone and is
   reviewed with the rest of it at its review;
-- takes the decisions that the specs leave open, and lists them in the
-  report of the milestone for the maintainer to confirm;
+- takes the decisions that the specs leave open, and records them in the
+  specs, which the report of the milestone lists for the maintainer to
+  confirm;
 - pushes, opens its pull requests and merges them once CI is green, and
   does the closure after each merge;
 - stops at the end of the milestone, and starts the next one only at the
@@ -178,8 +174,8 @@ extension in a real Freelens before the next milestone starts:
 4. What the views say about the project is checked by the reviewer of the
    domain.
 5. Under a [delegation](#delegation-for-a-milestone), the maintainer
-   confirms the specs approved under it and the decisions listed in the
-   report, or reopens them.
+   confirms the specs approved under it, which the report lists, and the
+   decisions recorded in them, or reopens them.
 6. The findings become issues, and the outcome of the session, with date,
    role and verdict, is recorded in the specs involved.
 7. Blocking findings are fixed before the next milestone begins, through the

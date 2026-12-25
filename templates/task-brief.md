@@ -21,7 +21,8 @@ brief holds everything the task needs and nothing the task does not.
 Replace what is in angle brackets.
 
 ```text
-You are in a checkout of <repository>: <what it is, and the state it is in>.
+You are in a checkout of <repository> at <commit>: <what it is, and the state
+it is in>.
 
 Context: <what is true now and what the task builds on>. The reference
 material is in <folders>, read only.

@@ -16,7 +16,7 @@ takes the API of Freelens from.
 | Unit                    | Vitest, with the stub of the SDK the template provides                         | Models built from realistic objects, status and health as pure functions, parsers, composed commands, components with logic       |
 | Integration in Freelens | The harness of the template: Freelens, the extension installed, a kind cluster | That the extension installs and activates with no error in either process, and every view against the objects of the test cluster |
 | With the real project   | A kind cluster that runs the project at the reviewed release                   | What only a controller can answer: that what the extension writes is accepted and acted on, and what real objects look like       |
-| Pre-review pass         | The same machinery on the demo cluster, before a milestone review              | Every view in a dark and in a light theme against the rules a machine can check, with a report ([Review](review.md))              |
+| Pre-review pass         | The same machinery, on the demo cluster and on the definitions alone           | Every view in a dark and in a light theme against the rules a machine can check, with a report ([Review](review.md))              |
 | Manual                  | The maintainer, in a real Freelens                                             | What cannot be automated, and judgment ([Process](process.md#manual-testing-escalation))                                          |
 
 ## The test environment has two tiers
@@ -102,13 +102,11 @@ file of the scripts of the environment, and Renovate follows the pins. The
 spec of the test environment chooses them. The scripts own what they create
 and touch nothing else: the rules are in [Safety](safety.md).
 
-A command for people, such as the pre-review pass, is tried as people run it.
-The pull request that adds it runs it whole once, on a machine, before its
-merge: the first such run found screenshots missing from the report, and a
-command that went on unseen for fifteen minutes after it was interrupted,
-which the reviews, the unit tests and CI had not. A command starts its long
-children asynchronously, since with `spawnSync` no handler of a signal runs
-until the child ends, and a test interrupts it and sees it end.
+A command for people, such as the pre-review pass, is run as people run it by
+the pull request that adds it: whole once, and interrupted once. The first
+such run found screenshots missing from the report, and a command that went
+on for fifteen minutes after Ctrl-C: its children ran with `spawnSync`, under
+which no handler of a signal runs until the child ends.
 
 ## Checks worth trusting
 
@@ -119,9 +117,9 @@ until the child ends, and a test interrupts it and sees it end.
   fails by itself. The checks at the end of a session report every failure at
   once, so that a broken case, such as a write planted on purpose, shows
   every check it fails, not only the first. A planted run, one that a review
-  adds included, runs before the merge, and is written down as seen failing
-  only once it has failed where it should; until then the notes say that it
-  is still to be seen.
+  adds included, runs before the merge, or the notes say that it is owed and
+  it runs before the closure. It is written down as seen failing only once it
+  has failed where it should.
 - **A planted job is judged by its checker.** A job that runs a session with
   a defect planted is green only when the session failed where it had to and
   nowhere else, and a checker that reads the result of the session says so.
@@ -161,13 +159,16 @@ until the child ends, and a test interrupts it and sees it end.
   adds a row past them.
 - **An intermittent is counted before it is fixed.** A run that fails now and
   then is started several times at once, on a branch made for it, with
-  counters in its log and one hypothesis for each round. One that runs out of
-  time is also measured against a control, such as another view under the same
-  input, before the harness changes: the input can cost the same on both.
+  counters in its log and one hypothesis for each round. Before a timeout is
+  blamed on a view, another view is timed under the same load: it can be
+  nearly as slow.
 - **A recovery waits for a signal, not for a time.** A harness that loads the
-  application again after the environment refused it asks the environment
-  until it answers, within a bound, and logs what it waited for. After a
-  pause of two seconds, the second load failed five times out of five.
+  application again after a load that was refused first asks what refused it
+  until it has answered for some seconds in a row, within a bound, and logs
+  the wait. When that load is refused too, it waits and loads once more. After
+  a pause of two seconds the second load failed five times out of five, at
+  the first answers three out of four, after ten seconds of answers one out
+  of four.
 - **The same pattern lives in sibling paths.** When a defect is fixed, search
   the code for the same pattern before closing the fix.
 - **What was tested is what is in the commit.** Check the commit, not the

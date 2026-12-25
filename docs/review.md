@@ -23,8 +23,9 @@ alone for the states that the demo does not hold.
 
 In a dark theme and then in a light one, it:
 
-1. opens every page, and the details of every object of the demo cluster, and
-   takes a screenshot of each page and of one object of each kind, since every
+1. opens every page, in every state that its views tell apart, and the
+   details of every object of the demo cluster, and takes a screenshot of
+   each page, of each state and of one object of each kind, since every
    screenshot is there to be looked at;
 2. asserts on the page the rules of [Design](design.md) that can be checked
    there;
@@ -74,8 +75,8 @@ stabilizes it.
 ## The demo cluster and its walkthrough
 
 `pnpm demo:up` creates a cluster of its own, with the real project and the
-objects of the test environment, in states worth looking at. It is what the
-pass runs on and what the maintainer looks at.
+objects of the test environment, in states worth looking at. The pass runs on
+it, and the maintainer looks at it.
 
 `docs/development/TRY-IT.md` of the extension is the walkthrough, and the
 path of the milestone review:
@@ -116,11 +117,11 @@ model, takes about four rounds, each narrower than the last. A
 [probe in the running application](reconnaissance.md#rules) runs beside the
 first. A later round reads the passages that the last revision changed, and
 not the diff alone. It opens again the sources of the claims that the draft
-rests on, those that the round before brought included, and says where it
-corrects them: a finding applied without that check carries the error of its
-reviewer into the draft. The last round can be one reviewer on a short list:
-whether the findings of the round before were resolved, what the last
-revision added, and the facts of a probe against what was probed.
+rests on, also of those that an earlier finding put there, and says where it
+corrects them: a finding applied unchecked carries the error of its reviewer
+into the draft. The last round can be one reviewer on a short list: whether
+the findings of the round before were resolved, what the last revision added,
+and the facts of a probe against what was probed.
 
 Two drafts written side by side get one pass over both before their approval.
 The author of each could change only their own, and what the two share, such
@@ -151,7 +152,7 @@ the checks to run at the end and what to report.
   scope is not the session's to cut: one that cannot finish says what is
   left, and changes no plan and no spec to fit what it did.
 - A pull request divided among sessions has a plan that gives an owner to
-  every file it touches and to those that read what it moves, such as the
-  sessions in Freelens and the entries of the pre-review pass.
+  every file it touches and to every test that depends on what it moves, such
+  as an entry of the pre-review pass.
 - What comes back is verified like any other work: its tests, its checks and
   the two checks above.

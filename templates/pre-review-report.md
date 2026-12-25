@@ -12,11 +12,11 @@ of a milestone. The pass writes it: nobody fills it in by hand.
 - A check that did not run stays in the table, with its reason, and a report
   that holds one never says that every check passed.
 - "For human judgment" lists what the pass looked at and cannot decide. It is
-  written with the checks, not after a run: what a run measured goes under
-  "Measured".
-- The decisions under a
-  [delegation](../docs/process.md#delegation-for-a-milestone) are read from
-  the specs, so that no second list can drift.
+  written with the checks, not after a run.
+- The specs approved under a
+  [delegation](../docs/process.md#delegation-for-a-milestone) are listed with
+  a link each. Their decisions are read there, so that no second list can
+  drift.
 - The report and the screenshots hold synthetic data only.
 
 ## Report
@@ -27,8 +27,9 @@ of a milestone. The pass writes it: nobody fills it in by hand.
 - Date: <when the pass ran>
 - Extension: <version, or commit>
 - Freelens: <version>
-- Cluster: <the demo cluster, with the project and its version>
-- Walked: <the themes, and the sizes of the window>
+- Clusters: <the demo cluster, with the project and its version, and the one
+  with the definitions alone, with the states applied to it>
+- Walked: <the themes>
 - Verdict: <every automated check passed, the number of checks that failed, the
   environment failed, or incomplete>
 
@@ -53,11 +54,7 @@ of a milestone. The pass writes it: nobody fills it in by hand.
 - <What the pass cannot decide: wording, balance, whether a view is the best
   one for its task.>
 
-## Measured
+## Approved under the delegation
 
-- <What the run measured and the pass does not judge.>
-
-## Decisions under the delegation
-
-- <A spec approved under it, and each decision that it marks, with the link.>
+- <A spec approved under it, with the link.>
 ```

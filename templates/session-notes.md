@@ -5,12 +5,12 @@ every session. Updated when a decision is taken and when the session ends.
 
 ## Where the work stands
 
-Written anew at every save, not added to: what it said before goes to
-`notes/logs/`.
+Written anew at every save, not added to.
 
 - Step of the kit: `<step>`. Version of the kit: `<version>`.
 - Last session: what was done.
 - Next: the first thing to do, and what it waits for.
+- Delegation in force: its words and its date, or none.
 - Open questions for the maintainer.
 
 ## Pins
