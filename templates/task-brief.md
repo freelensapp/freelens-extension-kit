@@ -8,7 +8,8 @@ brief holds everything the task needs and nothing the task does not.
 ## Rules
 
 - One outcome, small enough to verify.
-- Every fact has a place it is read from, inside the folders the brief names.
+- Every fact has a place it is read from, inside the folders the brief names:
+  a file, and its section when it is long.
 - The limits are explicit: the files that may change, no commit, no push.
 - The brief names no person and no private environment: it may end up in a
   log.
@@ -20,7 +21,8 @@ brief holds everything the task needs and nothing the task does not.
 Replace what is in angle brackets.
 
 ```text
-You are in a checkout of <repository>: <what it is, and the state it is in>.
+You are in a checkout of <repository> at <commit>: <what it is, and the state
+it is in>.
 
 Context: <what is true now and what the task builds on>. The reference
 material is in <folders>, read only.
@@ -35,6 +37,8 @@ Rules:
 Limits:
 - Change no file other than <files>.
 - Do not commit, push or open anything.
+- The scope is not yours to cut. If you cannot finish, stop where the work
+  holds and say what is left. Change no plan and no spec to fit what you did.
 - Read only <folders>. Run git with `--no-optional-locks`.
 - Keep a progress log in <a file outside the repository>: a line with the
   time at the start, after each step and when something fails.

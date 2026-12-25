@@ -14,14 +14,19 @@ The first two exist so that the third is spent on judgment.
 ## The pre-review pass
 
 Before the maintainer sits down, a script has already walked the extension in
-a real Freelens and checked everything a machine can check. It runs with
+a real Freelens and checked everything a machine can check. Freelens dev built
+from the tag of the targeted release is enough: the official package is tried
+at the [release](release.md#before-a-release). The pass runs with
 `pnpm pre-review`, on the demo cluster of `pnpm demo:up`
-([Testing](testing.md#commands)).
+([Testing](testing.md#commands)), and on the cluster with the definitions
+alone for the states that the demo does not hold.
 
 In a dark theme and then in a light one, it:
 
-1. opens every page, and the details of every object of the demo cluster, and
-   takes a screenshot of each;
+1. opens every page, in every state that its views tell apart, and the
+   details of every object of the demo cluster, and takes a screenshot of
+   each page, of each state and of one object of each kind, since every
+   screenshot is there to be looked at;
 2. asserts on the page the rules of [Design](design.md) that can be checked
    there;
 3. opens every write dialog and closes it without confirming;
@@ -40,7 +45,9 @@ check stays strict whatever lands first: it fails on a registered view that is
 neither covered nor pending, and on a pending view that is not registered. The
 list has an end. The pass on the demo cluster fails while anything is pending,
 so the pull requests land in the order that empties it: of a view and the part
-of the pass that covers it, the one that lands second adds the entries.
+of the pass that covers it, the one that lands second adds the entries. It
+runs the pass on them, screenshots included, before its review, or CI is the
+first to see them.
 
 Rules it has checked on the extensions built so far:
 
@@ -56,8 +63,9 @@ Rules it has checked on the extensions built so far:
 
 It ends with a report, in the form of the
 [report template](../templates/pre-review-report.md): what passed, what
-failed, the screenshots, and a list of what is left to human judgment. The
-report is in the maintainer's hands before the milestone review.
+failed, what did not run, the screenshots, and a list of what is left to
+human judgment. The report is in the maintainer's hands before the milestone
+review.
 
 In CI the pass is one more suite of the views, taken by the same rule
 ([Testing](testing.md#what-runs-when)). What it proves for good graduates
@@ -67,8 +75,8 @@ stabilizes it.
 ## The demo cluster and its walkthrough
 
 `pnpm demo:up` creates a cluster of its own, with the real project and the
-objects of the test environment, in states worth looking at. It is what the
-pass runs on and what the maintainer looks at.
+objects of the test environment, in states worth looking at. The pass runs on
+it, and the maintainer looks at it.
 
 `docs/development/TRY-IT.md` of the extension is the walkthrough, and the
 path of the milestone review:
@@ -107,10 +115,17 @@ task brief ([Tools](tools.md#running-the-checks-with-any-agent)).
 A draft that designs a view, how the views read the cluster, or the status
 model, takes about four rounds, each narrower than the last. A
 [probe in the running application](reconnaissance.md#rules) runs beside the
-first. After the first, a round reviews the diff of the last revision, and
-the last round can be one reviewer on a short list: whether the findings of
-the round before were resolved, what the last revision added, and the facts
-of a probe against what was probed.
+first. A later round reads the passages that the last revision changed, and
+not the diff alone. It opens again the sources of the claims that the draft
+rests on, also of those that an earlier finding put there, and says where it
+corrects them: a finding applied unchecked carries the error of its reviewer
+into the draft. The last round can be one reviewer on a short list: whether
+the findings of the round before were resolved, what the last revision added,
+and the facts of a probe against what was probed.
+
+Two drafts written side by side get one pass over both before their approval.
+The author of each could change only their own, and what the two share, such
+as a module, its words or the order of their pull requests, is settled there.
 
 Two checks follow every piece of work that was not done by the author's own
 hands:
@@ -130,8 +145,14 @@ where the session is, the context, the task in points, the rules, the limits,
 the checks to run at the end and what to report.
 
 - One outcome for each task, small enough to verify.
-- The brief says where every fact is read from. A delegated session does not
-  search outside the folders it is given.
-- The limits are explicit: which files may change, no commit, no push.
+- The brief says where every fact is read from, down to the section of a long
+  document. A delegated session does not search outside the folders it is
+  given.
+- The limits are explicit: which files may change, no commit, no push. The
+  scope is not the session's to cut: one that cannot finish says what is
+  left, and changes no plan and no spec to fit what it did.
+- A pull request divided among sessions has a plan that gives an owner to
+  every file it touches and to every test that depends on what it moves, such
+  as an entry of the pre-review pass.
 - What comes back is verified like any other work: its tests, its checks and
   the two checks above.

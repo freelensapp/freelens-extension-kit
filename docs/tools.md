@@ -41,13 +41,21 @@ Notes:
 
 ## The size of AGENTS.md
 
-Codex reads the instructions of a project within a budget,
+An agent started in the folder of the extension loads its `AGENTS.md`
+whatever the task needs of it. So the size of the file is a cost of every
+session, and the documentation of Claude Code adds that a long file is
+followed less. Two agents also cut it. Codex reads it within a budget,
 `project_doc_max_bytes`, of 32768 bytes by default, and truncates what goes
-beyond it. The `AGENTS.md` of the template is larger than that. Two things
-follow:
+beyond it. Claude Code started above that folder, as in the workspace, gets
+only the start of it: 40,000 characters, with a context window of 200K. The
+`AGENTS.md` of the template is larger than both. Three things follow:
 
 - the [method sections](../templates/agents-method-sections.md) of an
-  extension go right after "Project Overview", inside the budget;
+  extension go right after "Project Overview", before either cut;
+- what the extension has to say of its own tests and CI goes into its
+  [`TESTING.md`](process.md#where-the-method-lives-in-an-extension). On one
+  extension that wrote it into the sections of the template, the file grew to
+  more than twice the template's;
 - who works with Codex raises `project_doc_max_bytes` in its configuration,
   to read the whole file.
 
@@ -98,10 +106,13 @@ model for the task, and chooses again for the next one:
 With a plan that limits use per week, the model of each session is also chosen
 for the work done per unit of the limit
 ([Dividing the work](dividing-the-work.md#the-limit-of-use)). Measured on one
-extension: four closed tasks on a lighter model (a change of a workflow
-checked against its checksums, a matrix of planted jobs, two runs of
-screenshots) cost between about 255 and 368 thousand tokens each, in 10 to 19
-minutes, and were all accepted after their checks.
+extension: four closed tasks on a lighter model, from the change of a workflow
+to two runs of screenshots, cost between about 255 and 368 thousand tokens
+each and were all accepted after their checks. When the limit sends reviews to
+a lighter model too, the last one of a change that touches
+[Safety](safety.md) stays on the most capable: there it found two points that
+two reviewers before it had not, one of them a regression for a user with
+fewer permissions.
 
 When a model does not get a task done, the task is repeated with a more
 capable one, and the report says so. No check is loosened to fit a model:

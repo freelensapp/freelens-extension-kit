@@ -47,6 +47,11 @@ first. So the number of sessions that run at once, and the model of each
 ([Tools](tools.md#choosing-a-model)), are chosen for the work done per unit of
 the limit, and not for time alone:
 
+- What was used is measured: the tokens of the sessions, added up from their
+  logs and weighted by kind, output the most and input read from a cache the
+  least, against the percentage that the plan shows. It is an estimate, set
+  right at every percentage that the maintainer reads. The agent says the
+  number before it starts more sessions.
 - A session that would save only an hour or two is not started.
 - The agent proposes to the maintainer one division, the best by that
   measure, and says why. It never offers a list to choose from.
@@ -59,7 +64,9 @@ model cost between about 225 and 831 thousand tokens each.
 
 - **One writer for each checkout.** Every machine and every agent works in a
   clone or a worktree of its own, on a branch of its own. What it did comes
-  back as a branch, never as files copied over.
+  back as a branch, never as files copied over. A session that only reads, for
+  a draft or a review, gets a worktree too, at the commit that its brief
+  names, so that the lines it cites do not move under it when a merge lands.
 - **A worktree shares the configuration of its repository.** What a tool sets
   there in one session reaches every other session: `trunk check` sets
   `core.hooksPath` to its own hooks, for every worktree. A session commits

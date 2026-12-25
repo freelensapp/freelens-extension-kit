@@ -92,10 +92,12 @@ How:
 
 1. Each one is written in the session notes when it is found, in the section
    "For the kit" of the [template](../templates/session-notes.md), with the
-   file and the line of the kit.
+   file and the line of the kit. A departure from the kit that a spec or the
+   `DESIGN.md` of the extension records is one of them.
 2. At every milestone review, and before a release of the extension, the
-   contributor brings that section to the maintainer, who decides what goes
-   back.
+   contributor tries the claims of that section again, since a note taken in
+   the middle of the work can be wrong, and brings it to the maintainer, who
+   decides what goes back.
 3. It goes to the kit as a pull request from who can open one, an issue from
    who cannot, one change each. It carries the rule and its measure, never the
    extension: no code, names, data or environment of it, so that a private

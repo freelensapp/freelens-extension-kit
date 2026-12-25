@@ -166,8 +166,8 @@ the text of an error.
 - No work in the render path. A virtualized list stays virtualized.
 - A tooltip carries the full value or the explanation. Nothing important
   lives only in a tooltip.
-- Live data are polled at an interval the panel shows, with a manual refresh,
-  and the polling stops when the panel is not visible.
+- Live data that no watch brings are polled at an interval the panel shows,
+  with a manual refresh, and the polling stops when the panel is not visible.
 - A rounded or humanized number has its exact value somewhere, and every
   figure has its unit.
 - Controls are reachable and operable from the keyboard. Focus is visible and

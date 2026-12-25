@@ -16,7 +16,7 @@ takes the API of Freelens from.
 | Unit                    | Vitest, with the stub of the SDK the template provides                         | Models built from realistic objects, status and health as pure functions, parsers, composed commands, components with logic       |
 | Integration in Freelens | The harness of the template: Freelens, the extension installed, a kind cluster | That the extension installs and activates with no error in either process, and every view against the objects of the test cluster |
 | With the real project   | A kind cluster that runs the project at the reviewed release                   | What only a controller can answer: that what the extension writes is accepted and acted on, and what real objects look like       |
-| Pre-review pass         | The same machinery on the demo cluster, before a milestone review              | Every view in a dark and in a light theme against the rules a machine can check, with a report ([Review](review.md))              |
+| Pre-review pass         | The same machinery, on the demo cluster and on the definitions alone           | Every view in a dark and in a light theme against the rules a machine can check, with a report ([Review](review.md))              |
 | Manual                  | The maintainer, in a real Freelens                                             | What cannot be automated, and judgment ([Process](process.md#manual-testing-escalation))                                          |
 
 ## The test environment has two tiers
@@ -102,30 +102,33 @@ file of the scripts of the environment, and Renovate follows the pins. The
 spec of the test environment chooses them. The scripts own what they create
 and touch nothing else: the rules are in [Safety](safety.md).
 
+A command for people, such as the pre-review pass, is run as people run it by
+the pull request that adds it: whole once, and interrupted once. The first
+such run found screenshots missing from the report, and a command that went
+on for fifteen minutes after Ctrl-C: its children ran with `spawnSync`, under
+which no handler of a signal runs until the child ends.
+
 ## Checks worth trusting
 
-- **A check must be seen failing.** A new test, guard or script is run once
-  against the broken case before it is trusted, and the line that was broken
-  on purpose is printed: a mutation that did not apply proves nothing. The
-  checks at the end of a session report every failure at once, so that a
-  broken case, such as a write planted on purpose, shows every check it fails,
-  not only the first. A planted run is written down as seen failing only once
-  it has run and failed where it should; until then the notes say that it is
-  still to be seen.
-- **A mutation counts only over a baseline that passes.** The case is run
-  unmutated first, and a mutation is counted as killed only when that run
-  passes: a case that fails by itself "kills" every mutation, and proves
-  nothing about any of them.
+- **A check must be seen failing.** Before a new test, guard or script is
+  trusted, it runs on the good case and passes, then on the broken one and
+  fails, with the line that was broken on purpose printed. A mutation that
+  did not apply proves nothing, and neither does one "killed" by a case that
+  fails by itself. The checks at the end of a session report every failure at
+  once, so that a broken case, such as a write planted on purpose, shows
+  every check it fails, not only the first. A planted run, one that a review
+  adds included, runs before the merge, or the notes say that it is owed and
+  it runs before the closure. It is written down as seen failing only once it
+  has failed where it should.
 - **A planted job is judged by its checker.** A job that runs a session with
   a defect planted is green only when the session failed where it had to and
   nowhere else, and a checker that reads the result of the session says so.
-  The verdict of the job is the exit status of that checker. A step that
-  pipes the checker through `tee` takes the status of `tee`, and the job
-  stays green whatever the checker says, unless the step sets `pipefail`:
-  with `set -o pipefail`, or with `shell: bash`, which runs with it. The
-  checker reads the text of a failure with its color codes removed, as they
-  can sit inside the words it looks for. Before its green runs are believed,
-  the job is seen red once, in a run where its checker says no.
+  The verdict of the job is the exit status of that checker: a step that
+  pipes it through `tee` takes the status of `tee` instead, unless it sets
+  `pipefail`, as `shell: bash` does. The checker reads the text of a failure
+  with its color codes removed, as they can sit inside the words it looks
+  for. Before its green runs are believed, the job is seen red once, in a run
+  where its checker says no.
 - **A session of two extensions together is written from a probe.** Before a
   session runs a view next to another extension, both run together in the
   application: what the other one shows on its pages, and what the host does
@@ -146,14 +149,25 @@ and touch nothing else: the rules are in [Safety](safety.md).
   the host has applied the input that changed the list. The search of the host
   filters after a short delay, and until it has, a row can move under the
   pointer.
-- **A reader reads after the view has drawn.** A reader of the page that
-  counts what it read, and fails when it read nothing, waits for the view to
-  draw what it counts, and not only for the parts that the session already
-  waits for: a list can draw its rows after its page, and a reader that came
-  first read none of them on one run and all of them on the next. A reader
-  whose rule applies only where the view draws something may meet an empty
-  first read: it reads again until it finds something, within a bound, before
-  it takes the read as empty.
+- **A reader reads after the view has drawn, and to the end.** A reader of
+  the page that counts what it read waits for the view to draw what it
+  counts, and not only for the parts that the session already waits for: a
+  list can draw its rows after its page. Where the view may have nothing to
+  draw, it reads again, within a bound, before it takes an empty read as
+  empty. It scrolls a list to its end: the host draws only the rows near the
+  window, and a reader of the drawn rows alone loses one as soon as a fixture
+  adds a row past them.
+- **An intermittent is counted before it is fixed.** A run that fails now and
+  then is started several times at once, on a branch made for it, with
+  counters in its log and one hypothesis for each round. Before a timeout is
+  blamed on a view, another view is timed under the same load: it can be
+  nearly as slow.
+- **A recovery waits for a signal, not for a time.** A harness that loads the
+  application again after a load that was refused first asks what refused it
+  until it has answered for some seconds in a row, within a bound, and logs
+  the wait. When that load is refused too, it waits and loads once more. After
+  a pause of two seconds the second load failed 20 times out of 20, at the
+  first answers 3 out of 4, after ten seconds of answers 3 out of 114.
 - **The same pattern lives in sibling paths.** When a defect is fixed, search
   the code for the same pattern before closing the fix.
 - **What was tested is what is in the commit.** Check the commit, not the

@@ -36,7 +36,7 @@ A decision that the contributor takes while implementing is recorded as
 | `docs/specs/`                      | One spec per feature ([Specs and roadmap](specs.md))                                                                  | SPEC-0001                        |
 | `docs/development/ROADMAP.md`      | Scope and progress. The single source of truth for both                                                               | The approval of SPEC-0001        |
 | `docs/development/ARCHITECTURE.md` | How the extension reaches the cluster, what runs in which process, and the decisions the specs share, as they are now | The approval of SPEC-0001        |
-| `docs/development/TESTING.md`      | The layers, the commands and the fixtures of this extension, on top of [Testing](testing.md)                          | The spec of the test environment |
+| `docs/development/TESTING.md`      | The layers, the commands, the fixtures and the CI of this extension, on top of [Testing](testing.md)                  | The spec of the test environment |
 | `docs/development/DESIGN.md`       | The design decisions of this extension, on top of [Design](design.md)                                                 | The first spec of a view         |
 | `docs/development/TRY-IT.md`       | The walkthrough of the views on the demo cluster, which is the path of the milestone review                           | The demo cluster                 |
 
@@ -93,8 +93,9 @@ agent:
 - approves the specs of the milestone, and records in each one that it was
   approved under the maintainer's delegation for that milestone and is
   reviewed with the rest of it at its review;
-- takes the decisions that the specs leave open, and lists them in the
-  report of the milestone for the maintainer to confirm;
+- takes the decisions that the specs leave open, and records them in the
+  specs, which the report of the milestone lists for the maintainer to
+  confirm;
 - pushes, opens its pull requests and merges them once CI is green, and
   does the closure after each merge;
 - stops at the end of the milestone, and starts the next one only at the
@@ -173,8 +174,8 @@ extension in a real Freelens before the next milestone starts:
 4. What the views say about the project is checked by the reviewer of the
    domain.
 5. Under a [delegation](#delegation-for-a-milestone), the maintainer
-   confirms the specs approved under it and the decisions listed in the
-   report, or reopens them.
+   confirms the specs approved under it, which the report lists, and the
+   decisions recorded in them, or reopens them.
 6. The findings become issues, and the outcome of the session, with date,
    role and verdict, is recorded in the specs involved.
 7. Blocking findings are fixed before the next milestone begins, through the

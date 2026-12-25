@@ -25,7 +25,7 @@ document says what a spec and a roadmap contain.
 | Template                                                      | For                                                                                       | What it has                                                                                       |
 | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | [spec-reconnaissance.md](../templates/spec-reconnaissance.md) | `SPEC-0001`                                                                               | The sources, the facts, the first decisions, the status model, the spikes and the versions        |
-| [spec.md](../templates/spec.md)                               | A feature that only reads from the cluster                                                | Goal, upstream reference, scope, design, tests, deviations                                        |
+| [spec.md](../templates/spec.md)                               | A feature that only reads from the cluster                                                | Goal, upstream reference, scope, facts, design, tests, deviations                                 |
 | [spec-write-action.md](../templates/spec-write-action.md)     | A feature that writes to the cluster: an action, a form, a request that creates an object | The same, plus user scenarios, requirements with an ID and a table that ties each one to its test |
 
 The second template keeps a read-only view cheap to specify. The third one
@@ -97,10 +97,10 @@ pull request, the runs in CI. A spec that collects every run becomes too long
 to review.
 
 The facts that a probe in the running application establishes
-([Reconnaissance](reconnaissance.md#rules)) are written into the spec, in a
-section of numbered facts, each with the releases it was seen at and what was
-tried. The spec never cites a file outside the repository for them: a later
-reader has only the repository.
+([Reconnaissance](reconnaissance.md#rules)) are written into the spec, among
+the numbered facts of "The host and the project, as read", each with the
+releases it was seen at and what was tried. The spec never cites a file
+outside the repository for them: a later reader has only the repository.
 
 A rule that waits for a probe is written with its fallback, what holds if
 the probe does not settle it, and is marked as waiting. No such mark is left
@@ -128,7 +128,10 @@ or re-scopes a feature.
 - It states the goal of the first stable version, `1.0.0`, and the releases
   that lead to it, the first one being the first release of the brief.
 - It lists the features by milestone, each with its spec and its status:
-  `Planned`, `Draft`, `Approved`, `In PR`, `Done`.
+  `Planned`, `Draft`, `Approved`, `In PR`, `Done`, and nothing else in the
+  cell. A note there, such as which of three pull requests is open, widens
+  the column and so rewrites every row. Two open pull requests that do so
+  conflict: the second one merges `main` first.
 - Every milestone keeps the whole agreed scope. Nothing moves out of it
   without a decision recorded in the roadmap.
 - It says what is out of scope, and where the user does that instead.
