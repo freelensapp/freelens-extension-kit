@@ -19,9 +19,9 @@ that nothing drifts.
    it there. Otherwise read it from its repository, at its latest release.
 2. Read `AGENTS.md` of the kit: "The path of an extension" and "Rules that
    hold at every step".
-3. Find the step the work is at, as that `AGENTS.md` says: from the session
-   notes of the workspace, the roadmap and the specs of the extension. Read
-   the document of that step before acting.
+3. Find the step the work is at, as that `AGENTS.md` says: from the top of
+   the session notes of the workspace, the roadmap and the specs of the
+   extension. Read the document of that step before acting.
 4. For a repository that does not exist yet, the `create-extension` skill of
    [freelensapp/freelens](https://github.com/freelensapp/freelens/tree/v2.1.0/plugins/freelens)
    comes first, as step 3 of the path says. The kit begins where that skill
