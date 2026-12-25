@@ -86,7 +86,7 @@ Rules that hold on top of the process:
 - A draft spec is not approval to implement. Approval is recorded in the
   spec, by role and date, or with the delegation it was given under.
 - One small, testable slice per pull request. Do not silently reduce the
-  agreed scope.
+  agreed scope, and do not add to it: the maintainer decides both.
 - Record in each spec the release of <Project> it was written against, tag
   and commit. Behavior present only on its main branch is design guidance.
 - A local run is evidence for a pull request, not a status. Never assume or

@@ -40,7 +40,9 @@ check stays strict whatever lands first: it fails on a registered view that is
 neither covered nor pending, and on a pending view that is not registered. The
 list has an end. The pass on the demo cluster fails while anything is pending,
 so the pull requests land in the order that empties it: of a view and the part
-of the pass that covers it, the one that lands second adds the entries.
+of the pass that covers it, the one that lands second adds the entries. It
+runs the pass on them, screenshots included, before its review, or CI is the
+first to see them.
 
 Rules it has checked on the extensions built so far:
 
@@ -107,10 +109,17 @@ task brief ([Tools](tools.md#running-the-checks-with-any-agent)).
 A draft that designs a view, how the views read the cluster, or the status
 model, takes about four rounds, each narrower than the last. A
 [probe in the running application](reconnaissance.md#rules) runs beside the
-first. After the first, a round reviews the diff of the last revision, and
-the last round can be one reviewer on a short list: whether the findings of
-the round before were resolved, what the last revision added, and the facts
-of a probe against what was probed.
+first. A later round reads the passages that the last revision changed, and
+not the diff alone. It opens again the sources of the claims that the draft
+rests on, those that the round before brought included, and says where it
+corrects them: a finding applied without that check carries the error of its
+reviewer into the draft. The last round can be one reviewer on a short list:
+whether the findings of the round before were resolved, what the last
+revision added, and the facts of a probe against what was probed.
+
+Two drafts written side by side get one pass over both before their approval.
+The author of each could change only their own, and what the two share, such
+as a module, its words or the order of their pull requests, is settled there.
 
 Two checks follow every piece of work that was not done by the author's own
 hands:
@@ -130,8 +139,14 @@ where the session is, the context, the task in points, the rules, the limits,
 the checks to run at the end and what to report.
 
 - One outcome for each task, small enough to verify.
-- The brief says where every fact is read from. A delegated session does not
-  search outside the folders it is given.
-- The limits are explicit: which files may change, no commit, no push.
+- The brief says where every fact is read from, down to the section of a long
+  document. A delegated session does not search outside the folders it is
+  given.
+- The limits are explicit: which files may change, no commit, no push. The
+  scope is not the session's to cut: one that cannot finish says what is
+  left, and changes no plan and no spec to fit what it did.
+- A pull request divided among sessions has a plan that gives an owner to
+  every file it touches and to those that read what it moves, such as the
+  sessions in Freelens and the entries of the pre-review pass.
 - What comes back is verified like any other work: its tests, its checks and
   the two checks above.
