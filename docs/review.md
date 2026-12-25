@@ -14,14 +14,18 @@ The first two exist so that the third is spent on judgment.
 ## The pre-review pass
 
 Before the maintainer sits down, a script has already walked the extension in
-a real Freelens and checked everything a machine can check. It runs with
+a real Freelens and checked everything a machine can check. Freelens dev built
+from the tag of the targeted release is enough: the official package is tried
+at the [release](release.md#before-a-release). The pass runs with
 `pnpm pre-review`, on the demo cluster of `pnpm demo:up`
-([Testing](testing.md#commands)).
+([Testing](testing.md#commands)), and on the cluster with the definitions
+alone for the states that the demo does not hold.
 
 In a dark theme and then in a light one, it:
 
 1. opens every page, and the details of every object of the demo cluster, and
-   takes a screenshot of each;
+   takes a screenshot of each page and of one object of each kind, since every
+   screenshot is there to be looked at;
 2. asserts on the page the rules of [Design](design.md) that can be checked
    there;
 3. opens every write dialog and closes it without confirming;
@@ -58,8 +62,9 @@ Rules it has checked on the extensions built so far:
 
 It ends with a report, in the form of the
 [report template](../templates/pre-review-report.md): what passed, what
-failed, the screenshots, and a list of what is left to human judgment. The
-report is in the maintainer's hands before the milestone review.
+failed, what did not run, the screenshots, and a list of what is left to
+human judgment. The report is in the maintainer's hands before the milestone
+review.
 
 In CI the pass is one more suite of the views, taken by the same rule
 ([Testing](testing.md#what-runs-when)). What it proves for good graduates
