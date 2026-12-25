@@ -23,6 +23,12 @@ them.
 
 What is included. What is explicitly excluded, and where it goes instead.
 
+## The host and the project, as read
+
+Numbered facts that the design rests on, each with its source at the reviewed
+release, or with what a probe in the running application showed: the releases
+it was seen at and what was tried. None cites a file outside the repository.
+
 ## Design
 
 - **Standard or ad hoc view, and why.** Whether the task is best served by a
