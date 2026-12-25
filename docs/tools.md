@@ -98,10 +98,13 @@ model for the task, and chooses again for the next one:
 With a plan that limits use per week, the model of each session is also chosen
 for the work done per unit of the limit
 ([Dividing the work](dividing-the-work.md#the-limit-of-use)). Measured on one
-extension: four closed tasks on a lighter model (a change of a workflow
-checked against its checksums, a matrix of planted jobs, two runs of
-screenshots) cost between about 255 and 368 thousand tokens each, in 10 to 19
-minutes, and were all accepted after their checks.
+extension: four closed tasks on a lighter model, from the change of a workflow
+to two runs of screenshots, cost between about 255 and 368 thousand tokens
+each and were all accepted after their checks. When the limit sends reviews to
+a lighter model too, the last one of a change that touches
+[Safety](safety.md) stays on the most capable: there it found two points that
+two reviewers before it had not, one of them a regression for a user with
+fewer permissions.
 
 When a model does not get a task done, the task is repeated with a more
 capable one, and the report says so. No check is loosened to fit a model:
